@@ -28,7 +28,6 @@ function App() {
       // Fetch Ranking
       try {
         const topUsers = await getRanking();
-        console.log("📊 Datos de Ranking recibidos:", topUsers);
         setLeaderboard(topUsers);
       } catch (e) {
         console.error("❌ Error fetching ranking:", e);
@@ -37,7 +36,6 @@ function App() {
       }
     };
     
-    console.log("🚀 FavorChain App v1.1 - Ranking Enabled");
     fetchData();
     const interval = setInterval(fetchData, 3000);
     return () => clearInterval(interval);
