@@ -138,8 +138,6 @@ export class TelegramAdapter {
           const memberCount = await ctx.api.getChatMemberCount(validation.chatId);
           const threshold = Math.floor(memberCount / 2) + 1;
 
-          console.log(`🗳️ Actualización poll ${poll.id}: Yes=${yesVotes}, No=${noVotes}, Threshold=${threshold}`);
-
           if (yesVotes >= threshold) {
             // ¡Mayoría alcanzada! Completar favor inmediatamente pero dejar la encuesta fluir.
             const favor = await this.fulfillFavor.getFavorById(validation.favorId);
