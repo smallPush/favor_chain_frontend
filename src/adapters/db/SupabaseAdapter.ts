@@ -166,8 +166,6 @@ export class SupabaseAdapter implements DatabaseService {
   async incrementValidationVotes(pollId: string, isYes: boolean): Promise<{ yesVotes: number, noVotes: number } | null> {
     const column = isYes ? "yes_votes" : "no_votes";
     
-    // Usamos rpc para incremento atómico si existe, o un update simple con el valor actual
-    // Para simplificar sin crear nuevos RPCs en el servidor, primero obtenemos y luego actualizamos
     const current = await this.getValidation(pollId);
     if (!current) return null;
 
