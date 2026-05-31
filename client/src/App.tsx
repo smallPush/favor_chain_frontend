@@ -17,21 +17,23 @@ function App() {
   useEffect(() => {
     // Polling cada 2 segundos para obtener los logs en tiempo real
     const fetchData = async () => {
-      // Fetch Logs
       try {
-        const latestLogs = await getAiLogs();
-        setLogs(latestLogs);
-      } catch (e) {
-        console.error("❌ Error fetching logs:", e);
-      }
+        const [latestLogs, topUsers] = await Promise.all([
+          getAiLogs().catch(e => {
+            console.error("❌ Error fetching logs:", e);
+            return null;
+          }),
+          getRanking().catch(e => {
+            console.error("❌ Error fetching ranking:", e);
+            return null;
+          })
+        ]);
 
-      // Fetch Ranking
-      try {
-        const topUsers = await getRanking();
-        console.log("📊 Datos de Ranking recibidos:", topUsers);
-        setLeaderboard(topUsers);
-      } catch (e) {
-        console.error("❌ Error fetching ranking:", e);
+        if (latestLogs) setLogs(latestLogs);
+        if (topUsers) {
+          console.log("📊 Datos de Ranking recibidos:", topUsers);
+          setLeaderboard(topUsers);
+        }
       } finally {
         setIsLoadingRanking(false);
       }
