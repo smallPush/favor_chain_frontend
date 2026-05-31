@@ -19,9 +19,10 @@ export async function setupDatabase() {
   try {
     // Usamos el método interno de postgres.js para ejecutar un script entero
     await sql.file("database_schema.sql");
-    console.log("✅ Estructura de Supabase asegurada con éxito.");
+    console.log("✅ Base de datos inicializada correctamente");
   } catch (error) {
-    console.error("❌ Hubo un fallo en la migración de base de datos:", error);
+    console.error("❌ Error inicializando la base de datos:", error);
+    throw error;
   } finally {
     await sql.end();
   }

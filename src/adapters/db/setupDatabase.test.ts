@@ -53,7 +53,7 @@ describe("setupDatabase", () => {
     await setupDatabase();
 
     expect(mockFile).toHaveBeenCalledWith("database_schema.sql");
-    expect(consoleLogSpy).toHaveBeenCalledWith("✅ Estructura de Supabase asegurada con éxito.");
+    expect(consoleLogSpy).toHaveBeenCalledWith("✅ Base de datos inicializada correctamente");
     expect(mockEnd).toHaveBeenCalled();
 
     consoleLogSpy.mockRestore();
@@ -66,10 +66,10 @@ describe("setupDatabase", () => {
     const consoleLogSpy = spyOn(console, "log").mockImplementation(() => {});
     const consoleErrorSpy = spyOn(console, "error").mockImplementation(() => {});
 
-    await setupDatabase();
+    await expect(setupDatabase()).rejects.toThrow("Migration failed");
 
     expect(mockFile).toHaveBeenCalledWith("database_schema.sql");
-    expect(consoleErrorSpy).toHaveBeenCalledWith("❌ Hubo un fallo en la migración de base de datos:", error);
+    expect(consoleErrorSpy).toHaveBeenCalledWith("❌ Error inicializando la base de datos:", error);
     expect(mockEnd).toHaveBeenCalled(); // finally block executes
 
     consoleLogSpy.mockRestore();
