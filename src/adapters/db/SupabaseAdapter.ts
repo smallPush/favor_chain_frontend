@@ -2,6 +2,12 @@
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
 import type { DatabaseService, Favor } from "../../domain/ports/DatabaseService";
 
+export interface LeaderboardEntry {
+  user_id: string;
+  user_name?: string;
+  karma: number;
+}
+
 export class SupabaseAdapter implements DatabaseService {
   private client: SupabaseClient;
 
@@ -236,7 +242,7 @@ export class SupabaseAdapter implements DatabaseService {
     }
 
     // 2. Agrupar por user_id y sumar
-    const grouped = data.reduce((acc: any, curr: any) => {
+    const grouped = data.reduce((acc: Record<string, LeaderboardEntry>, curr: LeaderboardEntry) => {
       const uid = String(curr.user_id);
       if (!acc[uid]) {
         acc[uid] = { user_id: uid, user_name: curr.user_name, karma: 0 };
@@ -247,12 +253,12 @@ export class SupabaseAdapter implements DatabaseService {
         acc[uid].user_name = curr.user_name;
       }
       return acc;
-    }, {});
+    }, {} as Record<string, LeaderboardEntry>);
 
     // 3. Ordenar y limitar
     const result = Object.values(grouped)
-      .sort((a: any, b: any) => b.karma - a.karma)
-      .slice(0, limit) as any;
+      .sort((a, b) => b.karma - a.karma)
+      .slice(0, limit);
 
     console.log(`📊 Ranking Global calculado con ${result.length} contribuidores.`);
     return result;
